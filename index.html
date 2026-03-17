@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speak VPN – Быстрый и безопасный VPN</title>
+    <meta name="description"
+        content="Speak VPN обеспечивает анонимность, скорость и свободу в интернете. Подключайся через Telegram бота @speak_vpn_bot">
+
+    <!-- Telegram Meta Tags -->
+    <meta property="tg:channel" content="@speak_vpn_bot" />
+    <meta name="telegram:bot" content="@speak_vpn_bot" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #1a1f2e 0%, #2a2f3f 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Анимированный фон с синими акцентами */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 50%, rgba(70, 130, 200, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(100, 150, 220, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 30%, rgba(50, 100, 180, 0.1) 0%, transparent 40%);
+        }
+
+        /* Навигация */
+        .navbar {
+            padding: 20px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Стили для логотипа с закругленными краями */
+        .logo-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0, 40, 100, 0.3);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #8ba5d0, #4a6fa5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .telegram-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(70, 130, 200, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: #7a9bcb;
+            text-decoration: none;
+            border: 1px solid rgba(70, 130, 200, 0.2);
+            transition: 0.3s;
+        }
+
+        .telegram-link:hover {
+            background: rgba(70, 130, 200, 0.2);
+            transform: scale(1.05);
+            color: #a0c0ff;
+        }
+
+        /* Главный экран */
+        .hero {
+            padding: 60px 0 60px;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            background: rgba(70, 130, 200, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(70, 130, 200, 0.2);
+            border-radius: 50px;
+            padding: 8px 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #8ab0e6;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #8ab0e6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        /* Кнопка для Telegram бота */
+        .tg-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(45deg, #2a4a7a, #1a3a5a);
+            color: white;
+            text-decoration: none;
+            padding: 18px 40px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 40, 80, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tg-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 60, 120, 0.4);
+            background: linear-gradient(45deg, #3a5a8a, #2a4a6a);
+        }
+
+        .tg-button:active {
+            transform: translateY(0);
+        }
+
+        .tg-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .tg-button:hover::before {
+            left: 100%;
+        }
+
+        .tg-icon {
+            font-size: 1.8rem;
+        }
+
+        /* Преимущества */
+        .features {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #b0c8f0, #6080b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(70, 130, 200, 0.1);
+            border-radius: 30px;
+            padding: 40px 30px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(70, 130, 200, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 40, 80, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(70, 130, 200, 0.3));
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #d0e0ff;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Статистика */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 60px 0;
+            background: rgba(70, 130, 200, 0.05);
+            border-radius: 60px;
+            margin: 40px 0;
+            border: 1px solid rgba(70, 130, 200, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d0e0ff, #6080b0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.1rem;
+        }
+
+        /* Как это работает */
+        .how-it-works {
+            padding: 80px 0;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3a5f8a, #1a3a5a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 30px;
+            box-shadow: 0 10px 30px rgba(0, 40, 80, 0.4);
+            color: #ffffff;
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #d0e0ff;
+        }
+
+        .step p {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Призыв к действию */
+        .cta {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(70, 130, 200, 0.1), rgba(30, 60, 100, 0.1));
+            border-radius: 60px;
+            margin: 40px 0;
+            border: 1px solid rgba(70, 130, 200, 0.2);
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #8ab0e6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, #2a5a8a, #1a3a6a);
+            color: white;
+            text-decoration: none;
+            padding: 20px 50px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0, 40, 80, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 60, 120, 0.4);
+            background: linear-gradient(45deg, #3a6a9a, #2a4a7a);
+        }
+
+        /* Футер */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(70, 130, 200, 0.2);
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #8ab0e6;
+        }
+
+        .footer-telegram-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(70, 130, 200, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: #7a9bcb;
+            text-decoration: none;
+            border: 1px solid rgba(70, 130, 200, 0.2);
+        }
+
+        .footer-telegram-link:hover {
+            background: rgba(70, 130, 200, 0.2);
+            color: #a0c0ff;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Анимации */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes bluePulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-image svg {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(0, 40, 100, 0.3));
+        }
+
+        /* Градиенты для SVG в сине-серых тонах */
+        .hero-image svg circle {
+            stroke: #6080b0 !important;
+        }
+
+        /* Дополнительные синие акценты */
+        .blue-accent {
+            color: #4a7db0;
+        }
+
+        .blue-glow {
+            animation: bluePulse 3s ease-in-out infinite;
+        }
+
+        /* Стили для выделения синим */
+        .highlight-blue {
+            color: #8ab0e6;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="gradient-bg"></div>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <!-- Логотип с закругленными краями -->
+                    <img src="https://raw.githubusercontent.com/NOF7351/KST-Tools/refs/heads/main/Resourses/logo.jpg" alt="Speak VPN Logo" class="logo-image"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="logo-text" style="display: none;">Speak VPN</span>
+                </div>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div>
+                    <div class="hero-badge blue-glow">
+                        ⚡ Самая быстрая скорость
+                    </div>
+                    <h1>Говори свободно с <span class="highlight-blue">Speak VPN</span></h1>
+                    <p>Не работают любимые сервисы? Хочется хороший впн с высокой скоростью? Тогда скорее пробуй 3 дня бесплатного периода Speak VPN</p>
+
+                    <!-- Кнопка перехода в Telegram бота -->
+                    <a href="https://t.me/speak_vpn_bot" target="_blank" class="tg-button">
+                        <span class="tg-icon"></span>
+                        Подключиться через <span class="highlight-blue">@speak_vpn_bot</span>
+                        <span style="font-size: 1rem; opacity: 0.8;">→</span>
+                    </a>
+
+                    <div style="margin-top: 20px; color: rgba(255,255,255,0.3); font-size: 0.9rem;">
+                        <span class="blue-accent"></span> ✨ Первые 3 дня бесплатно ✨
+                    </div>
+                </div>
+                <div class="hero-image floating">
+                    <svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="200" cy="200" r="150" stroke="url(#grad1)" stroke-width="2" stroke-dasharray="10 10"
+                            fill="none" />
+                        <circle cx="200" cy="200" r="100" stroke="url(#grad1)" stroke-width="2" stroke-dasharray="8 8"
+                            fill="none" />
+                        <circle cx="200" cy="200" r="50" fill="url(#grad2)" />
+                        <defs>
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#7a9bcb" />
+                                <stop offset="100%" stop-color="#3a5f8a" />
+                            </linearGradient>
+                            <radialGradient id="grad2" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#6080b0" />
+                                <stop offset="100%" stop-color="#2a4a7a" />
+                            </radialGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают <span class="highlight-blue">Speak VPN</span>?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Высокая скорость</h3>
+                    <p>Самые быстрые сервера для игр, социальных сетей и т.д.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Надёжность</h3>
+                    <p>Стабильное подключение</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📉</div>
+                    <h3><span class="highlight-blue">Низкая цена</span></h3>
+                    <p>Одна из самых низких цен из всех VPN </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Статистика -->
+    <div class="container">
+        
+            <div class="stat-item">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Аптайм</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Поддержка</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Как это работает -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Как начать пользоваться?</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Перейди в <span class="highlight-blue">бота</span></h3>
+                    <p>Зайди в Telegram и введи в поиске "@speak_vpn_bot" или нажми на кнопку</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Выбери <span class="highlight-blue">тариф</span></h3>
+                    <p>Оплати понравившийся тариф</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Получи <span class="highlight-blue">конфигурацию</span></h3>
+                    <p>Вставь полученный в боте ключ в Happ/Streisand/V2Box</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <div class="container">
+        <div class="cta">
+            <h2>Готов <span class="highlight-blue">попробовать</span>?</h2>
+            <p>Переходи в бота и пробуй 3 дня бесплатного пробного периода</p>
+
+            <!-- Кнопка перехода в бота -->
+            <a href="https://t.me/speak_vpn_bot" target="_blank" class="cta-button">
+                <span></span>
+                Перейти в <span class="highlight-blue">@speak_vpn_bot</span>
+                <span>→</span>
+            </a>
+
+            
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <img src="https://raw.githubusercontent.com/NOF7351/KST-Tools/refs/heads/main/Resourses/logo.jpg" alt="Speak VPN Logo" class="logo-image" style="width: 40px; height: 40px;"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="logo-text" style="font-size: 1.2rem; display: none;">Speak VPN</span>
+                </div>
+                <div class="footer-links">
+                    <a href="https://telegra.ph/Politika-konfidencialnosti-08-15-17">Политика конфиденциальности</a>
+                    <a href="https://telegra.ph/Polzovatelskoe-soglashenie-08-15-10">Пользовательское соглашение</a>
+                </div>
+                <a href="https://t.me/speak_vpn_bot" target="_blank" class="footer-telegram-link">
+                    <span></span> @speak_vpn_bot
+                </a>
+            </div>
+            <div style="text-align: center; margin-top: 30px; color: rgba(255,255,255,0.3); font-size: 0.9rem;">
+                © 2026 <span class="highlight-blue">Speak VPN</span>. Все права защищены.
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
